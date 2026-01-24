@@ -41,6 +41,12 @@ lerna-debug.log*
 .env.test.local
 .env.production.local
 .env.local
+.env.*.local
+
+# RSA keys
+*.key
+*.pem
+keys/
 
 # temp directory
 .temp
