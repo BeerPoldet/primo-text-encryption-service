@@ -23,6 +23,7 @@ export class CryptoService {
       return {
         successful: false,
         error_code: ERROR_CODES.INVALID_PAYLOAD_LENGTH,
+        data: null,
       };
     }
 
@@ -66,6 +67,7 @@ export class CryptoService {
 
       return {
         successful: true,
+        error_code: '',
         data: { data1, data2 },
       };
     } catch (error) {
@@ -75,6 +77,7 @@ export class CryptoService {
       return {
         successful: false,
         error_code: ERROR_CODES.ENCRYPTION_FAILED,
+        data: null,
       };
     }
   }
@@ -86,6 +89,7 @@ export class CryptoService {
       return {
         successful: false,
         error_code: ERROR_CODES.MISSING_REQUIRED_FIELD,
+        data: null,
       };
     }
 
@@ -98,6 +102,7 @@ export class CryptoService {
       return {
         successful: false,
         error_code: ERROR_CODES.INVALID_DATA_FORMAT,
+        data: null,
       };
     }
 
@@ -127,19 +132,22 @@ export class CryptoService {
       let decrypted = decipher.update(encryptedData, 'base64', 'utf8');
       decrypted += decipher.final('utf8');
 
-      if (!decrypted) {
+      // Allow empty strings, but not null/undefined
+      if (decrypted === null || decrypted === undefined) {
         this.logger.error(
-          'Decryption failed: Decryption resulted in empty payload',
+          'Decryption failed: Decryption resulted in null/undefined payload',
         );
         return {
           successful: false,
           error_code: ERROR_CODES.DECRYPTION_FAILED,
+          data: null,
         };
       }
 
       return {
         successful: true,
-        payload: decrypted,
+        error_code: '',
+        data: { payload: decrypted },
       };
     } catch (error) {
       const errorMessage =
@@ -148,6 +156,7 @@ export class CryptoService {
       return {
         successful: false,
         error_code: ERROR_CODES.DECRYPTION_FAILED,
+        data: null,
       };
     }
   }

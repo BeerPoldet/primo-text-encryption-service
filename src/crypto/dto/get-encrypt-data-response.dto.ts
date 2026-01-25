@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 
-class EncryptedDataDto {
+export class EncryptedDataDto {
   @ApiProperty({
     description: 'Encrypted AES key (encrypted with RSA public key)',
     example: 'dGVzdC1lbmNyeXB0ZWQta2V5',
@@ -23,8 +23,14 @@ export class GetEncryptDataSuccessResponseDto {
   successful: true;
 
   @ApiProperty({
+    description: 'Error code (empty string for successful operations)',
+    example: '',
+  })
+  error_code: '';
+
+  @ApiProperty({
     description: 'Encrypted data containing encrypted AES key and payload',
-    type: EncryptedDataDto,
+    type: () => EncryptedDataDto,
   })
   data: EncryptedDataDto;
 }
@@ -47,6 +53,13 @@ export class GetEncryptDataErrorResponseDto {
     ],
   })
   error_code: string;
+
+  @ApiProperty({
+    description: 'Data (null for error responses)',
+    example: null,
+    nullable: true,
+  })
+  data: null;
 }
 
 export type GetEncryptDataResponseDto =

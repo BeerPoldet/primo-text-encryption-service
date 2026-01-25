@@ -188,7 +188,7 @@ uwIDAQAB
 
         expect(decryptResult.successful).toBe(true);
         if (decryptResult.successful) {
-          expect(decryptResult.payload).toBe(originalPayload);
+          expect(decryptResult.data.payload).toBe(originalPayload);
         }
       }
     });
@@ -241,10 +241,10 @@ uwIDAQAB
           encryptResult.data.data2,
         );
 
-        // Empty string decryption should fail because of the empty payload check
-        expect(decryptResult.successful).toBe(false);
-        if (!decryptResult.successful) {
-          expect(decryptResult.error_code).toBe(ERROR_CODES.DECRYPTION_FAILED);
+        // Empty string decryption should succeed
+        expect(decryptResult.successful).toBe(true);
+        if (decryptResult.successful) {
+          expect(decryptResult.data.payload).toBe(originalPayload);
         }
       }
     });
@@ -263,7 +263,7 @@ uwIDAQAB
 
         expect(decryptResult.successful).toBe(true);
         if (decryptResult.successful) {
-          expect(decryptResult.payload).toBe(originalPayload);
+          expect(decryptResult.data.payload).toBe(originalPayload);
         }
       }
     });
@@ -359,7 +359,7 @@ uwIDAQAB
 
           expect(decryptResult.successful).toBe(true);
           if (decryptResult.successful) {
-            expect(decryptResult.payload).toBe(originalPayload);
+            expect(decryptResult.data.payload).toBe(originalPayload);
           }
         }
       }
@@ -383,8 +383,8 @@ uwIDAQAB
 
         expect(decryptResult.successful).toBe(true);
         if (decryptResult.successful) {
-          expect(decryptResult.payload).toBe(jsonPayload);
-          const parsedPayload = JSON.parse(decryptResult.payload) as {
+          expect(decryptResult.data.payload).toBe(jsonPayload);
+          const parsedPayload = JSON.parse(decryptResult.data.payload) as {
             name: string;
             age: number;
             email: string;

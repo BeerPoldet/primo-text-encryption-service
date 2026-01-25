@@ -195,7 +195,7 @@ uwIDAQAB
 
       expect(decryptResult.successful).toBe(true);
       if (decryptResult.successful) {
-        expect(decryptResult.payload).toBe(originalPayload);
+        expect(decryptResult.data.payload).toBe(originalPayload);
       }
     });
 
@@ -220,7 +220,7 @@ uwIDAQAB
 
       expect(decryptResult.successful).toBe(true);
       if (decryptResult.successful) {
-        expect(decryptResult.payload).toBe(originalPayload);
+        expect(decryptResult.data.payload).toBe(originalPayload);
       }
     });
 
@@ -327,8 +327,8 @@ uwIDAQAB
 
       expect(decryptResult.successful).toBe(true);
       if (decryptResult.successful) {
-        expect(decryptResult.payload).toBe(originalPayload);
-        expect(JSON.parse(decryptResult.payload)).toEqual(
+        expect(decryptResult.data.payload).toBe(originalPayload);
+        expect(JSON.parse(decryptResult.data.payload)).toEqual(
           JSON.parse(originalPayload),
         );
       }

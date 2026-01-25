@@ -1,5 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+export class DecryptedPayloadDto {
+  @ApiProperty({
+    description: 'Decrypted payload (original plaintext)',
+    example: 'Hello, World!',
+  })
+  payload: string;
+}
+
 export class GetDecryptDataSuccessResponseDto {
   @ApiProperty({
     description: 'Indicates if the operation was successful',
@@ -8,10 +16,16 @@ export class GetDecryptDataSuccessResponseDto {
   successful: true;
 
   @ApiProperty({
-    description: 'Decrypted payload (original plaintext)',
-    example: 'Hello, World!',
+    description: 'Error code (empty string for successful operations)',
+    example: '',
   })
-  payload: string;
+  error_code: '';
+
+  @ApiProperty({
+    description: 'Decrypted data containing the original payload',
+    type: () => DecryptedPayloadDto,
+  })
+  data: DecryptedPayloadDto;
 }
 
 export class GetDecryptDataErrorResponseDto {
@@ -31,6 +45,13 @@ export class GetDecryptDataErrorResponseDto {
     ],
   })
   error_code: string;
+
+  @ApiProperty({
+    description: 'Data (null for error responses)',
+    example: null,
+    nullable: true,
+  })
+  data: null;
 }
 
 export type GetDecryptDataResponseDto =

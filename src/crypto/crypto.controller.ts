@@ -19,6 +19,8 @@ import {
   GetEncryptDataErrorResponseDto,
   GetDecryptDataSuccessResponseDto,
   GetDecryptDataErrorResponseDto,
+  EncryptedDataDto,
+  DecryptedPayloadDto,
 } from './dto';
 import type {
   GetEncryptDataResponseDto,
@@ -31,8 +33,10 @@ import type {
   GetEncryptDataErrorResponseDto,
   GetDecryptDataSuccessResponseDto,
   GetDecryptDataErrorResponseDto,
+  EncryptedDataDto,
+  DecryptedPayloadDto,
 )
-@Controller()
+@Controller('crypto')
 export class CryptoController {
   constructor(private readonly cryptoService: CryptoService) {}
 
