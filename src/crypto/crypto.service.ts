@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import * as crypto from 'crypto';
 import { VaultService } from '../vault';
 import { ERROR_CODES } from './constants/error-codes';
+import { MAX_PAYLOAD_LENGTH } from './constants/validation-constants';
 import type { GetEncryptDataRo, GetDecryptDataRo } from './ro';
 
 @Injectable()
@@ -11,10 +12,10 @@ export class CryptoService {
   constructor(private readonly vaultService: VaultService) {}
 
   encrypt(payload: string): GetEncryptDataRo {
-    // Validate payload length (max 2000 characters)
-    if (payload.length > 2000) {
+    // Validate payload length (max MAX_PAYLOAD_LENGTH characters)
+    if (payload.length > MAX_PAYLOAD_LENGTH) {
       this.logger.error(
-        `Encryption failed: Payload length ${payload.length} exceeds maximum of 2000 characters`,
+        `Encryption failed: Payload length ${payload.length} exceeds maximum of ${MAX_PAYLOAD_LENGTH} characters`,
       );
       return {
         successful: false,
