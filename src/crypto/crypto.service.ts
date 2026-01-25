@@ -3,7 +3,10 @@ import * as crypto from 'crypto';
 import { VaultService } from '../vault';
 import { ERROR_CODES } from './constants/error-codes';
 import { MAX_PAYLOAD_LENGTH } from './constants/validation-constants';
-import type { GetEncryptDataRo, GetDecryptDataRo } from './ro';
+import type {
+  GetEncryptDataResponseDto,
+  GetDecryptDataResponseDto,
+} from './dto';
 
 @Injectable()
 export class CryptoService {
@@ -11,7 +14,7 @@ export class CryptoService {
 
   constructor(private readonly vaultService: VaultService) {}
 
-  encrypt(payload: string): GetEncryptDataRo {
+  encrypt(payload: string): GetEncryptDataResponseDto {
     // Validate payload length (max MAX_PAYLOAD_LENGTH characters)
     if (payload.length > MAX_PAYLOAD_LENGTH) {
       this.logger.error(
@@ -76,7 +79,7 @@ export class CryptoService {
     }
   }
 
-  decrypt(data1: string, data2: string): GetDecryptDataRo {
+  decrypt(data1: string, data2: string): GetDecryptDataResponseDto {
     // Validate required fields
     if (!data1 || !data2) {
       this.logger.error('Decryption failed: Missing required field(s)');

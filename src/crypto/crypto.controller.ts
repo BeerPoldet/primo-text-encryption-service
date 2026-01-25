@@ -5,12 +5,33 @@ import {
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiExtraModels,
+} from '@nestjs/swagger';
 import { CryptoService } from './crypto.service';
-import { GetEncryptDataDto, GetDecryptDataDto } from './dto';
-import type { GetEncryptDataRo, GetDecryptDataRo } from './ro';
+import {
+  GetEncryptDataDto,
+  GetDecryptDataDto,
+  GetEncryptDataSuccessResponseDto,
+  GetEncryptDataErrorResponseDto,
+  GetDecryptDataSuccessResponseDto,
+  GetDecryptDataErrorResponseDto,
+} from './dto';
+import type {
+  GetEncryptDataResponseDto,
+  GetDecryptDataResponseDto,
+} from './dto';
 
 @ApiTags('Crypto')
+@ApiExtraModels(
+  GetEncryptDataSuccessResponseDto,
+  GetEncryptDataErrorResponseDto,
+  GetDecryptDataSuccessResponseDto,
+  GetDecryptDataErrorResponseDto,
+)
 @Controller()
 export class CryptoController {
   constructor(private readonly cryptoService: CryptoService) {}
@@ -19,12 +40,19 @@ export class CryptoController {
   @ApiOperation({ summary: 'Encrypt payload with hybrid RSA+AES encryption' })
   @ApiResponse({
     status: 200,
-    description: 'Successfully encrypted data',
+    description:
+      'Encryption response - Returns either success with encrypted data or error with error code',
+    schema: {
+      oneOf: [
+        { $ref: '#/components/schemas/GetEncryptDataSuccessResponseDto' },
+        { $ref: '#/components/schemas/GetEncryptDataErrorResponseDto' },
+      ],
+    },
   })
   @UsePipes(new ValidationPipe({ transform: true }))
   getEncryptData(
     @Body() getEncryptDataDto: GetEncryptDataDto,
-  ): GetEncryptDataRo {
+  ): GetEncryptDataResponseDto {
     return this.cryptoService.encrypt(getEncryptDataDto.payload);
   }
 
@@ -32,12 +60,19 @@ export class CryptoController {
   @ApiOperation({ summary: 'Decrypt data encrypted with hybrid RSA+AES' })
   @ApiResponse({
     status: 200,
-    description: 'Successfully decrypted data',
+    description:
+      'Decryption response - Returns either success with decrypted payload or error with error code',
+    schema: {
+      oneOf: [
+        { $ref: '#/components/schemas/GetDecryptDataSuccessResponseDto' },
+        { $ref: '#/components/schemas/GetDecryptDataErrorResponseResponseDto' },
+      ],
+    },
   })
   @UsePipes(new ValidationPipe({ transform: true }))
   getDecryptData(
     @Body() getDecryptDataDto: GetDecryptDataDto,
-  ): GetDecryptDataRo {
+  ): GetDecryptDataResponseDto {
     return this.cryptoService.decrypt(
       getDecryptDataDto.data1,
       getDecryptDataDto.data2,
